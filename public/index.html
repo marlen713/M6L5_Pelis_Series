@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Netflix - Películas y Series</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Catálogo Netflix</h1>
+            <p>Gestiona tu colección de películas y series</p>
+        </header>
+
+        <!-- Botones para mostrar listas -->
+        <section class="botones-lista">
+            <button id="btn-peliculas" class="btn btn-primary">📋 LISTA DE PELÍCULAS</button>
+            <button id="btn-series" class="btn btn-secondary">📋 LISTA DE SERIES</button>
+        </section>
+
+        <!-- Opciones de ordenamiento (aparecen cuando se muestra una lista) -->
+        <section id="opciones-orden" class="opciones-orden" style="display: none;">
+            <h3>Ordenar por:</h3>
+            <div class="botones-orden">
+                <button class="btn btn-orden" data-orden="nombre">Nombre</button>
+                <button class="btn btn-orden" data-orden="anio">Año</button>
+                <button id="btn-orden-director" class="btn btn-orden" data-orden="director" style="display: none;">Director</button>
+                <button id="btn-orden-temporadas" class="btn btn-orden" data-orden="temporadas" style="display: none;">Temporadas</button>
+            </div>
+        </section>
+
+        <!-- Lista donde se mostrarán los resultados -->
+        <section id="lista-contenedor" class="lista-contenedor">
+            <p class="mensaje-vacio">Selecciona "LISTA DE PELÍCULAS" o "LISTA DE SERIES" para ver el contenido.</p>
+        </section>
+
+        <!-- Formularios para agregar nuevos elementos -->
+        <section class="formularios">
+            <!-- Formulario para agregar película -->
+            <div class="formulario">
+                <h2>🎥 Agregar Nueva Película</h2>
+                <form id="form-pelicula">
+                    <div class="campo">
+                        <label for="nombre-pelicula">Nombre:</label>
+                        <input type="text" id="nombre-pelicula" name="nombre" required placeholder="Ej: Inception">
+                    </div>
+                    <div class="campo">
+                        <label for="director-pelicula">Director:</label>
+                        <input type="text" id="director-pelicula" name="director" required placeholder="Ej: Christopher Nolan">
+                    </div>
+                    <div class="campo">
+                        <label for="anio-pelicula">Año:</label>
+                        <input type="number" id="anio-pelicula" name="anio" required placeholder="Ej: 2010" min="1900" max="2030">
+                    </div>
+                    <button type="submit" class="btn btn-agregar">AGREGAR NUEVA PELÍCULA</button>
+                </form>
+            </div>
+
+            <!-- Formulario para agregar serie -->
+            <div class="formulario">
+                <h2>📺 Agregar Nueva Serie</h2>
+                <form id="form-serie">
+                    <div class="campo">
+                        <label for="nombre-serie">Nombre:</label>
+                        <input type="text" id="nombre-serie" name="nombre" required placeholder="Ej: Stranger Things">
+                    </div>
+                    <div class="campo">
+                        <label for="anio-serie">Año Estreno:</label>
+                        <input type="number" id="anio-serie" name="anio" required placeholder="Ej: 2016" min="1900" max="2030">
+                    </div>
+                    <div class="campo">
+                        <label for="temporadas-serie">Número de Temporadas:</label>
+                        <input type="number" id="temporadas-serie" name="temporadas" required placeholder="Ej: 4" min="1" max="50">
+                    </div>
+                    <button type="submit" class="btn btn-agregar">AGREGAR NUEVA SERIE</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Mensaje de estado -->
+        <div id="mensaje-estado" class="mensaje-estado" style="display: none;"></div>
+    </div>
+
+    <!-- Enlazamos el archivo JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

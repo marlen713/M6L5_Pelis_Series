@@ -1,0 +1,36 @@
+@baseUrl = http://localhost:3000
+
+### Obtener películas
+GET {{baseUrl}}/peliculas
+
+### Obtener series
+GET {{baseUrl}}/series
+
+### Agregar película
+POST {{baseUrl}}/peliculas
+Content-Type: application/json
+
+{
+  "nombre": "Avatar",
+  "director": "James Cameron",
+  "anio": 2009
+}
+
+### Agregar serie
+POST {{baseUrl}}/series
+Content-Type: application/json
+
+{
+  "nombre": "Dark",
+  "anio": 2017,
+  "temporadas": 3
+}
+
+### Eliminar película por nombre
+DELETE {{baseUrl}}/peliculas/Avatar
+
+### Eliminar serie por nombre
+DELETE {{baseUrl}}/series/Dark
+
+### Método no permitido (debería dar error 405)
+PUT {{baseUrl}}/peliculas
